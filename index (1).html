@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="BlackRabbit — Short Stories, Big Emotions. A new way to watch Indonesian micro-series." />
+  <title>BlackRabbit — Short Stories, Big Emotions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-soft: #101010;
+      --panel: #151515;
+      --panel-2: #1b1b1b;
+      --line: rgba(255,255,255,.13);
+      --line-soft: rgba(255,255,255,.075);
+      --text: #f3f1ed;
+      --muted: #a5a39f;
+      --dim: #6f6d69;
+      --white: #f4f2ee;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+      --ease: cubic-bezier(.22,.8,.25,1);
+      --page: min(1280px, calc(100% - 80px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.modal-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::selection { color: #080808; background: #f1f0ec; }
+
+    .page-shell { width: var(--page); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #bab8b3;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: #c9c7c1; opacity: .8; }
+    .serif { font-family: var(--serif); font-weight: 400; }
+
+    /* Header / primary dashboard */
+    .site-header {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(0,0,0,.46), transparent);
+    }
+    .header-inner {
+      width: var(--page);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 33px;
+      height: 37px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-mark svg { width: 31px; height: 34px; fill: currentColor; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+    .main-nav { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 0 13px;
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      transition: color .25s ease;
+    }
+    .nav-link::after {
+      position: absolute;
+      content: "";
+      left: 13px;
+      right: 13px;
+      bottom: 0;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: #fff;
+      transition: transform .3s var(--ease);
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link.active::after { transform: scaleX(1); }
+    .nav-link svg, .icon-button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .header-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      color: rgba(255,255,255,.83);
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .icon-button:hover { background: rgba(255,255,255,.09); border-color: var(--line); }
+    .profile-trigger {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      background: linear-gradient(145deg,#777,#222 65%);
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 780px;
+      height: min(930px, 100svh);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #080808;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      content: "";
+      inset: 0;
+      background-image: url("assets/hero-dark-fantasy.jpg");
+      background-size: cover;
+      background-position: 58% 43%;
+      filter: grayscale(1) brightness(.72) contrast(1.12);
+      transform: scale(1.025);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4,4,4,.96) 0%, rgba(4,4,4,.76) 28%, rgba(4,4,4,.22) 62%, rgba(4,4,4,.12) 100%),
+        linear-gradient(0deg, #080808 0%, rgba(8,8,8,.82) 7%, transparent 34%, rgba(0,0,0,.26) 100%);
+    }
+    .hero-content {
+      width: var(--page);
+      margin: 80px auto 0;
+      padding: 20px 0 92px;
+    }
+    .hero-copy { max-width: 690px; }
+    .hero h1 {
+      max-width: 700px;
+      margin: 23px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(68px, 7.9vw, 116px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .83;
+    }
+    .hero h1 span { display: block; white-space: nowrap; }
+    .hero h1 em { font-style: italic; font-weight: 400; }
+    .hero-description {
+      max-width: 390px;
+      margin: 29px 0 0;
+      color: rgba(245,243,238,.76);
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .hero-rule { width: 54px; height: 1px; margin: 27px 0 25px; background: rgba(255,255,255,.75); }
+
+    .time-search { width: min(650px, 100%); }
+    .time-search-label {
+      display: block;
+      margin: 0 0 12px 5px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.2vw, 31px);
+      line-height: 1.1;
+      color: #f4f2ef;
+    }
+    .search-bar {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 7px 6px 20px;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 999px;
+      background: rgba(6,6,6,.66);
+      box-shadow: 0 12px 50px rgba(0,0,0,.18);
+      backdrop-filter: blur(16px);
+      transition: border-color .25s ease, background .25s ease;
+    }
+    .search-bar:focus-within { border-color: rgba(255,255,255,.88); background: rgba(6,6,6,.84); }
+    .search-bar > svg { flex: 0 0 auto; width: 20px; height: 20px; stroke: #eee; fill: none; stroke-width: 1.7; }
+    .search-bar input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: .015em;
+    }
+    .search-bar input::placeholder { color: rgba(255,255,255,.52); }
+    .search-submit {
+      flex: 0 0 auto;
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #f3f1ed;
+      color: #090909;
+      cursor: pointer;
+      transition: transform .25s var(--ease), background .25s ease;
+    }
+    .search-submit:hover { transform: rotate(-35deg); background: #fff; }
+    .search-submit svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .time-options { display: flex; flex-wrap: wrap; gap: 9px; margin: 13px 0 0; }
+    .time-chip, .mood-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 35px;
+      padding: 0 15px;
+      border: 1px solid rgba(255,255,255,.21);
+      border-radius: 999px;
+      background: rgba(0,0,0,.34);
+      color: rgba(255,255,255,.78);
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: .04em;
+      transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .time-chip:hover, .mood-chip:hover { border-color: rgba(255,255,255,.68); color: #fff; transform: translateY(-1px); }
+    .time-chip.active, .mood-chip.active { background: #f2f0ec; border-color: #f2f0ec; color: #080808; }
+    .time-chip svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .hero-bottom {
+      position: absolute;
+      left: 50%;
+      bottom: 39px;
+      width: var(--page);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-signature { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,.72); }
+    .signature-line { width: 2px; height: 40px; background: rgba(255,255,255,.72); }
+    .signature-copy { font-size: 10px; line-height: 1.7; letter-spacing: .12em; text-transform: uppercase; }
+    .signature-copy strong { display: block; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .16em; }
+    .scroll-cue { display: inline-flex; align-items: center; gap: 12px; color: rgba(255,255,255,.75); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .scroll-cue span { display: grid; place-items: center; width: 30px; height: 42px; border: 1px solid rgba(255,255,255,.48); border-radius: 99px; }
+    .scroll-cue svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+
+    /* Dashboard shortcuts */
+    .dashboard-strip { position: relative; z-index: 3; margin-top: -1px; padding: 0 0 84px; background: #080808; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .dashboard-card {
+      position: relative;
+      min-height: 93px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 19px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 15px;
+      background: linear-gradient(120deg,rgba(29,29,29,.95),rgba(9,9,9,.94));
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .3s ease, transform .3s var(--ease), background .3s ease;
+    }
+    .dashboard-card::after {
+      position: absolute;
+      content: "";
+      width: 120px;
+      height: 120px;
+      right: -30px;
+      top: -50px;
+      border-radius: 50%;
+      background: radial-gradient(circle,rgba(255,255,255,.12),transparent 68%);
+      pointer-events: none;
+    }
+    .dashboard-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.55); background: #171717; }
+    .dashboard-icon { width: 22px; height: 22px; flex: 0 0 auto; stroke: #f4f2ee; fill: none; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .dashboard-label { display: block; font-family: var(--serif); font-size: 22px; line-height: 1; }
+    .dashboard-hint { display: block; margin-top: 7px; color: var(--muted); font-size: 9px; letter-spacing: .04em; }
+    .dashboard-arrow { position: absolute; right: 15px; color: rgba(255,255,255,.52); font-size: 16px; transition: transform .2s ease; }
+    .dashboard-card:hover .dashboard-arrow { transform: translateX(3px); color: #fff; }
+
+    /* Shared content sections */
+    .section { padding: 65px 0 92px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 25px; margin-bottom: 28px; }
+    .section-title { margin: 13px 0 0; font-family: var(--serif); font-size: clamp(40px, 5vw, 62px); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+    .section-intro { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; padding: 0 0 5px; border: 0; border-bottom: 1px solid rgba(255,255,255,.38); background: transparent; color: #e7e5e1; cursor: pointer; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .text-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; transition: transform .2s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+
+    /* Feel section */
+    .feel-section { padding-top: 20px; }
+    .feel-panel {
+      position: relative;
+      padding: 39px 42px 42px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 88% 12%, rgba(255,255,255,.09), transparent 32%),
+        linear-gradient(125deg,#171717,#0d0d0d 68%);
+      overflow: hidden;
+    }
+    .feel-panel::after { position: absolute; content: ""; right: 4%; top: -125px; width: 300px; height: 300px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 32px rgba(255,255,255,.018), 0 0 0 65px rgba(255,255,255,.012); pointer-events: none; }
+    .feel-panel h2 { max-width: 600px; margin: 12px 0 10px; font-family: var(--serif); font-size: clamp(39px,4.5vw,56px); font-weight: 400; letter-spacing: -.035em; line-height: .98; }
+    .feel-panel p { margin: 0; color: var(--muted); font-size: 11px; }
+    .mood-options { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .mood-chip { min-height: 40px; padding: 0 18px; background: rgba(255,255,255,.025); font-size: 10px; }
+    .mood-chip .mood-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .72; }
+
+    /* Story cards */
+    .featured-section { padding-top: 88px; }
+    .results-note { min-height: 22px; margin: -12px 0 20px; color: var(--dim); font-size: 10px; letter-spacing: .04em; }
+    .story-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .story-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 13px;
+      background: #111;
+      transition: transform .35s var(--ease), border-color .3s ease, box-shadow .3s ease;
+    }
+    .story-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.37); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .story-art { position: relative; height: 245px; overflow: hidden; background: #1b1b1b; }
+    .story-art img { width: 100%; height: 100%; display: block; object-fit: cover; filter: grayscale(.55) brightness(.77); transition: transform .7s var(--ease), filter .4s ease; }
+    .story-card:hover .story-art img { transform: scale(1.06); filter: grayscale(.15) brightness(.88); }
+    .story-art::after { position: absolute; content: ""; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.08) 42%,rgba(0,0,0,.9)); }
+    .story-badge { position: absolute; z-index: 1; top: 14px; left: 14px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; background: rgba(0,0,0,.37); color: #f1efeb; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .story-runtime { position: absolute; z-index: 1; bottom: 13px; left: 15px; color: rgba(255,255,255,.86); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .save-button {
+      position: absolute;
+      z-index: 2;
+      top: 11px;
+      right: 11px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      background: rgba(0,0,0,.42);
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, color .2s ease;
+    }
+    .save-button:hover, .save-button.saved { background: #f2f0ec; color: #080808; }
+    .save-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .save-button.saved svg { fill: currentColor; }
+    .story-info { padding: 18px 17px 17px; }
+    .story-genre { color: #aaa8a3; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .story-title { min-height: 52px; margin: 8px 0 7px; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -.02em; line-height: .98; }
+    .story-description { min-height: 53px; margin: 0; color: #9e9c97; font-size: 10px; line-height: 1.65; }
+    .story-actions { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+    .story-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #eee;
+      cursor: pointer;
+      font-size: 9px;
+      letter-spacing: .05em;
+    }
+    .story-action svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .story-action:hover { color: #bcbab4; }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 52px 20px;
+      border: 1px dashed rgba(255,255,255,.2);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .empty-state strong { display: block; margin-bottom: 7px; color: var(--text); font-family: var(--serif); font-size: 27px; font-weight: 400; }
+    .empty-state button { margin-top: 14px; padding: 9px 15px; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; background: transparent; color: #fff; cursor: pointer; font-size: 10px; }
+
+    /* Time / product story */
+    .time-section { padding-top: 22px; }
+    .time-feature {
+      position: relative;
+      min-height: 325px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(110deg,#151515,#0d0d0d);
+    }
+    .time-feature-copy { position: relative; z-index: 1; padding: 43px 45px; }
+    .time-feature-copy h2 { max-width: 500px; margin: 15px 0; font-family: var(--serif); font-size: clamp(40px,4.7vw,58px); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+    .time-feature-copy p { max-width: 455px; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .time-feature-art { position: relative; min-height: 325px; background-image: linear-gradient(90deg,#111 0%,rgba(17,17,17,.1) 45%,rgba(0,0,0,.12)),url("assets/hero-dark-fantasy.jpg"); background-size: cover; background-position: 67% 50%; filter: grayscale(1); }
+    .time-feature-art::after { position: absolute; content: ""; inset: 0; background: linear-gradient(0deg,rgba(0,0,0,.43),transparent 55%); }
+    .time-steps { display: flex; gap: 19px; margin-top: 25px; }
+    .time-step { display: flex; align-items: center; gap: 10px; color: #e9e7e2; font-size: 9px; letter-spacing: .06em; }
+    .time-step b { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(255,255,255,.34); border-radius: 50%; font-family: var(--serif); font-size: 15px; font-weight: 400; }
+
+    /* Closing statement and footer */
+    .manifesto { padding: 105px 0 115px; text-align: center; }
+    .manifesto .eyebrow { justify-content: center; }
+    .manifesto h2 { max-width: 850px; margin: 23px auto 18px; font-family: var(--serif); font-size: clamp(46px,7vw,82px); font-weight: 400; letter-spacing: -.045em; line-height: .97; }
+    .manifesto h2 em { color: #b9b7b1; font-weight: 400; }
+    .manifesto p { max-width: 440px; margin: 0 auto; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .manifesto .outline-cta { margin-top: 27px; }
+    .outline-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 45px;
+      padding: 0 19px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      background: transparent;
+      color: #f4f2ee;
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .outline-cta:hover { background: #f4f2ee; color: #080808; border-color: #f4f2ee; }
+    .outline-cta svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .site-footer { padding: 25px 0 30px; border-top: 1px solid var(--line-soft); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 21px; }
+    .footer-brand svg { width: 22px; height: 24px; fill: #fff; }
+    .footer-note { color: #777570; font-size: 9px; letter-spacing: .08em; }
+    .footer-links { display: flex; gap: 18px; color: #9b9993; font-size: 9px; }
+    .footer-links a:hover { color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.8);
+      backdrop-filter: blur(12px);
+    }
+    .modal-backdrop.open { display: flex; animation: fade-in .22s ease both; }
+    .modal {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: min(88vh, 800px);
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      background: #101010;
+      box-shadow: 0 30px 100px rgba(0,0,0,.65);
+      animation: rise-in .35s var(--ease) both;
+    }
+    .modal-close {
+      position: absolute;
+      z-index: 4;
+      top: 13px;
+      right: 13px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 50%;
+      background: rgba(0,0,0,.48);
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .modal-story-image { height: 290px; background: #171717; }
+    .modal-story-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: grayscale(.5) brightness(.72); }
+    .modal-body { padding: 25px 30px 30px; }
+    .modal-body h3 { margin: 8px 0 10px; font-family: var(--serif); font-size: 43px; font-weight: 400; letter-spacing: -.035em; line-height: .95; }
+    .modal-body p { max-width: 600px; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 20px; }
+    .modal-meta span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px; color: #d4d2cc; font-size: 8px; letter-spacing: .11em; text-transform: uppercase; }
+    .profile-modal-content { padding: 54px 42px 42px; text-align: center; }
+    .profile-emblem { width: 56px; height: 56px; display: grid; place-items: center; margin: 0 auto 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; font-family: var(--serif); font-size: 29px; }
+    .profile-modal-content h3 { margin: 0; font-family: var(--serif); font-size: 43px; font-weight: 400; }
+    .profile-modal-content p { max-width: 370px; margin: 10px auto 24px; color: var(--muted); font-size: 11px; }
+    .toast {
+      position: fixed;
+      z-index: 70;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 18px);
+      padding: 11px 17px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 99px;
+      background: #f1efeb;
+      color: #080808;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      font-size: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* Responsive */
+    @media (max-width: 1050px) {
+      :root { --page: min(100% - 52px, 920px); }
+      .header-inner { grid-template-columns: 1fr auto; }
+      .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 2px; }
+      .site-header { height: 105px; align-items: flex-start; padding-top: 15px; }
+      .hero-content { margin-top: 90px; }
+      .hero { min-height: 760px; height: 94svh; }
+      .dashboard-grid { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+      .dashboard-card { padding: 15px 12px; gap: 10px; }
+      .dashboard-label { font-size: 19px; }
+      .story-grid { grid-template-columns: repeat(2,1fr); }
+      .story-art { height: 275px; }
+    }
+    @media (max-width: 680px) {
+      :root { --page: calc(100% - 34px); }
+      html { scroll-padding-top: 110px; }
+      .site-header { height: 103px; padding-top: 12px; background: linear-gradient(180deg,rgba(0,0,0,.78),transparent); }
+      .header-inner { gap: 8px; }
+      .brand-name { font-size: 23px; }
+      .brand-mark { width: 28px; }
+      .header-tools { gap: 5px; }
+      .header-tools .icon-button { width: 33px; height: 33px; }
+      .main-nav { justify-content: space-between; width: 100%; margin-top: 7px; }
+      .nav-link { min-height: 33px; padding: 0 4px; gap: 5px; font-size: 9px; }
+      .nav-link::after { left: 4px; right: 4px; }
+      .nav-link svg { width: 14px; height: 14px; }
+      .hero { height: auto; min-height: 790px; align-items: flex-start; }
+      .hero::before { background-position: 60% center; filter: grayscale(1) brightness(.58) contrast(1.12); }
+      .hero::after { background: linear-gradient(90deg,rgba(4,4,4,.88),rgba(4,4,4,.32)),linear-gradient(0deg,#080808 0%,rgba(8,8,8,.7) 11%,transparent 55%,rgba(0,0,0,.5)); }
+      .hero-content { margin-top: 160px; padding-bottom: 145px; }
+      .hero h1 { font-size: clamp(58px,14vw,83px); margin-top: 19px; }
+      .hero h1 span { white-space: normal; }
+      .hero-description { margin-top: 23px; font-size: 19px; }
+      .time-search { margin-top: 36px; }
+      .search-bar { height: 57px; padding-left: 15px; }
+      .search-submit { width: 43px; height: 43px; }
+      .time-options { gap: 7px; }
+      .time-chip { min-height: 32px; padding: 0 12px; font-size: 9px; }
+      .hero-bottom { bottom: 22px; align-items: flex-end; }
+      .signature-line { height: 34px; }
+      .signature-copy { font-size: 8px; }
+      .signature-copy strong { font-size: 9px; }
+      .scroll-cue { font-size: 8px; gap: 7px; }
+      .scroll-cue span { width: 25px; height: 35px; }
+      .dashboard-strip { padding-bottom: 54px; }
+      .dashboard-grid { display: grid; grid-template-columns: repeat(5, 130px); overflow-x: auto; padding: 0 0 8px; margin-right: -17px; scrollbar-width: thin; }
+      .dashboard-card { min-height: 78px; padding: 12px; border-radius: 12px; }
+      .dashboard-icon { width: 18px; height: 18px; }
+      .dashboard-label { font-size: 18px; }
+      .dashboard-hint { font-size: 8px; }
+      .dashboard-arrow { right: 8px; }
+      .section { padding: 45px 0 66px; }
+      .section-heading { display: block; margin-bottom: 23px; }
+      .section-intro { margin-top: 15px; }
+      .section-heading .text-link { margin-top: 16px; }
+      .section-title { font-size: 47px; }
+      .feel-section { padding-top: 0; }
+      .feel-panel { padding: 28px 22px 29px; }
+      .feel-panel h2 { font-size: 42px; }
+      .mood-options { gap: 7px; }
+      .mood-chip { min-height: 36px; padding: 0 13px; font-size: 9px; }
+      .featured-section { padding-top: 65px; }
+      .story-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .story-art { height: 185px; }
+      .story-info { padding: 13px 12px 13px; }
+      .story-title { min-height: 48px; font-size: 22px; }
+      .story-description { min-height: 66px; font-size: 9px; }
+      .story-actions { flex-wrap: wrap; }
+      .story-action { font-size: 8px; }
+      .story-runtime { font-size: 8px; }
+      .story-badge { font-size: 7px; }
+      .time-feature { grid-template-columns: 1fr; }
+      .time-feature-copy { padding: 31px 24px 26px; }
+      .time-feature-copy h2 { font-size: 47px; }
+      .time-feature-art { min-height: 200px; order: -1; background-position: 60% 36%; }
+      .time-steps { flex-wrap: wrap; gap: 14px; }
+      .manifesto { padding: 76px 0 85px; }
+      .manifesto h2 { font-size: 55px; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer-note { order: 3; width: 100%; }
+      .footer-links { gap: 11px; }
+      .modal-story-image { height: 210px; }
+      .modal-body { padding: 22px 21px 25px; }
+      .modal-body h3 { font-size: 36px; }
+      .profile-modal-content { padding: 53px 23px 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="BlackRabbit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 52"><path d="M12 26c-1.6-8.4 1.4-20.9 6.1-22.5 4.4-1.5 5.7 10.4 4.8 18.1 2.1-8.2 8.4-19.1 12.2-17.5 4.1 1.8-.2 15.7-5.5 23.4 5.8-.7 11.5 2.3 12.6 8.2 1.8 9.9-8.8 15.8-20.3 15.8C10.5 45.5 4 40.6 4 34c0-4.4 3-7.5 8-8Zm8.7 5.8a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Z"/></svg>
+        </span>
+        <span class="brand-name">BlackRabbit</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="home" type="button"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg>Home</button>
+        <button class="nav-link" data-nav="feel" type="button"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11.2-8.8 11.2S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>Feel</button>
+        <button class="nav-link" data-nav="time" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</button>
+        <button class="nav-link" data-nav="list" type="button"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg>List</button>
+        <button class="nav-link" data-nav="profile" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.4-6 8-6s7.3 1.8 8 6"/></svg>Profile</button>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-button" id="focusSearch" type="button" aria-label="Focus search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button class="profile-trigger" data-open-profile type="button" aria-label="Open profile">B</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow">A BlackRabbit Original</div>
+          <h1 id="hero-title"><span>Short Stories</span><span><em>Big Emotions</em></span></h1>
+          <p class="hero-description">A new way to watch.<br />A deeper story to feel.</p>
+          <div class="hero-rule"></div>
+
+          <form class="time-search" id="searchForm">
+            <label class="time-search-label" for="storySearch">How Much Time Do you have?</label>
+            <div class="search-bar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input id="storySearch" type="search" autocomplete="off" placeholder="Search stories, genres, or moods..." aria-label="Search stories, genres, or moods" />
+              <button class="search-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="time-options" role="group" aria-label="Choose your available time">
+              <button class="time-chip" type="button" data-time="5"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>5 min</button>
+              <button class="time-chip" type="button" data-time="10"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>10 min</button>
+              <button class="time-chip" type="button" data-time="20"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>20 min</button>
+              <button class="time-chip" type="button" data-time="0">Anytime <span aria-hidden="true">⌄</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-signature">
+          <span class="signature-line"></span>
+          <div class="signature-copy"><strong>Indonesian Stories.</strong>Global Feelings.</div>
+        </div>
+        <a class="scroll-cue" href="#dashboard"><span><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span>Scroll to explore</a>
+      </div>
+    </section>
+
+    <section class="dashboard-strip" id="dashboard" aria-label="BlackRabbit dashboard shortcuts">
+      <div class="page-shell dashboard-grid">
+        <button class="dashboard-card" data-action="home" type="button"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span><span class="dashboard-label">Home</span><span class="dashboard-hint">Discover your story</span></span><span class="dashboard-arrow">→</span></button>
+        <button class="dashboard-card" data-action="feel" type="button"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11.2-8.8 11.2S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg><span><span class="dashboard-label">Feel</span><span class="dashboard-hint">Choose your emotion</span></span><span class="dashboard-arrow">→</span></button>
+        <button class="dashboard-card" data-action="time" type="button"><svg class="dashboard-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="dashboard-label">Time</span><span class="dashboard-hint">Stories that fit your day</span></span><span class="dashboard-arrow">→</span></button>
+        <button class="dashboard-card" data-action="list" type="button"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg><span><span class="dashboard-label">List</span><span class="dashboard-hint">Your saved stories</span></span><span class="dashboard-arrow">→</span></button>
+        <button class="dashboard-card" data-action="profile" type="button"><svg class="dashboard-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.4-6 8-6s7.3 1.8 8 6"/></svg><span><span class="dashboard-label">Profile</span><span class="dashboard-hint">Your journey</span></span><span class="dashboard-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="section feel-section" id="feel">
+      <div class="page-shell">
+        <div class="feel-panel">
+          <div class="eyebrow">Not just what to watch</div>
+          <h2>What do you want<br /><em class="serif">to feel today?</em></h2>
+          <p>Find a story that meets your mood. Stay for the feeling.</p>
+          <div class="mood-options" role="group" aria-label="Choose a feeling">
+            <button class="mood-chip" type="button" data-mood="Escape"><span class="mood-dot"></span>Escape</button>
+            <button class="mood-chip" type="button" data-mood="Laugh Alone"><span class="mood-dot"></span>Laugh Alone</button>
+            <button class="mood-chip" type="button" data-mood="Curious"><span class="mood-dot"></span>Curious</button>
+            <button class="mood-chip" type="button" data-mood="Fear"><span class="mood-dot"></span>Fear</button>
+            <button class="mood-chip" type="button" data-mood="Inspired"><span class="mood-dot"></span>Inspired</button>
+            <button class="mood-chip" type="button" data-mood="Emotional"><span class="mood-dot"></span>Emotional</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured-section" id="featured">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Stories worth feeling</div>
+            <h2 class="section-title" id="featuredTitle">Featured Worlds</h2>
+          </div>
+          <button class="text-link" id="clearFilters" type="button">Explore all stories <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="results-note" id="resultsNote" aria-live="polite">A first look into the BlackRabbit story universe.</p>
+        <div class="story-grid" id="storyGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section time-section" id="time">
+      <div class="page-shell">
+        <div class="time-feature">
+          <div class="time-feature-copy">
+            <div class="eyebrow">Your time. Your story.</div>
+            <h2>Big feelings.<br /><em class="serif">Small moments.</em></h2>
+            <p>Whether you have five minutes between meetings or a little more time to disappear into another world, BlackRabbit helps you find a story that fits the moment.</p>
+            <div class="time-steps">
+              <span class="time-step"><b>01</b> Pick your time</span>
+              <span class="time-step"><b>02</b> Choose a feeling</span>
+              <span class="time-step"><b>03</b> Press play</span>
+            </div>
+          </div>
+          <div class="time-feature-art" role="img" aria-label="A lone figure facing ancient temple ruins beneath a dramatic moon"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <div class="page-shell">
+        <div class="eyebrow">A new way to watch</div>
+        <h2>Made for the moments<br />that <em>stay with you.</em></h2>
+        <p>Indonesian stories, reimagined for a new generation of viewers. Short-form storytelling, crafted to leave a lasting emotion.</p>
+        <button class="outline-cta" id="exploreButton" type="button">Explore the experience <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <div class="footer-brand"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M12 26c-1.6-8.4 1.4-20.9 6.1-22.5 4.4-1.5 5.7 10.4 4.8 18.1 2.1-8.2 8.4-19.1 12.2-17.5 4.1 1.8-.2 15.7-5.5 23.4 5.8-.7 11.5 2.3 12.6 8.2 1.8 9.9-8.8 15.8-20.3 15.8C10.5 45.5 4 40.6 4 34c0-4.4 3-7.5 8-8Z"/></svg>BlackRabbit</div>
+      <div class="footer-note">SHORT STORIES. BIG EMOTIONS. &nbsp;·&nbsp; CONCEPT EXPERIENCE 2026</div>
+      <div class="footer-links"><a href="#home">Home</a><a href="#feel">Feel</a><a href="#featured">Stories</a></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalContent">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog">×</button>
+      <div id="modalInner"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const stories = [
+      {
+        id: "roro",
+        title: "Roro Jonggrang",
+        subtitle: "Curse of a Thousand Temples",
+        genre: "Myth · Romance",
+        runtime: 10,
+        moods: ["Escape", "Emotional", "Inspired"],
+        image: "assets/roro-jonggrang.jpg",
+        description: "A timeless Javanese legend reimagined as an intimate tale of love, pride, and a promise that could change a kingdom forever.",
+        tag: "Myth & Legend",
+        episodes: "A short-form folklore experience"
+      },
+      {
+        id: "sixth",
+        title: "Sixth Sense",
+        subtitle: "The unseen has a memory",
+        genre: "Mystery · Supernatural",
+        runtime: 20,
+        moods: ["Curious", "Fear", "Escape"],
+        image: "assets/sixth-sense.jpg",
+        description: "In a world where the unseen leaves traces, one discovery pulls ordinary lives into a conflict between memory, power, and the unknown.",
+        tag: "Mystery Universe",
+        episodes: "A supernatural story universe"
+      },
+      {
+        id: "black-sun",
+        title: "Black Sun",
+        subtitle: "The world went quiet",
+        genre: "Sci-Fi · Survival",
+        runtime: 5,
+        moods: ["Fear", "Curious", "Escape"],
+        image: "assets/black-sun.jpg",
+        description: "A solitary point of view. A city on the edge of the unknown. Every small sign may be the difference between surviving and disappearing.",
+        tag: "Sci-Fi / Survival",
+        episodes: "A POV micro-series concept"
+      },
+      {
+        id: "mirror-keris",
+        title: "The Mirror & Kris",
+        subtitle: "Two lives. One impossible past.",
+        genre: "Fantasy · Romance",
+        runtime: 10,
+        moods: ["Escape", "Emotional", "Curious"],
+        image: "assets/mirror-keris.jpg",
+        description: "An old mirror and an heirloom keris connect two young lives to a forgotten story, where the past is never as distant as it seems.",
+        tag: "Fantasy Romance",
+        episodes: "A BlackRabbit story concept"
+      }
+    ];
+
+    let initialSavedStories = [];
+    try {
+      const storedStories = JSON.parse(localStorage.getItem("blackrabbit-watchlist") || "[]");
+      if (Array.isArray(storedStories)) initialSavedStories = storedStories;
+    } catch (error) {
+      // Storage may be unavailable in restricted browser contexts; the demo still works in memory.
+    }
+
+    const state = {
+      time: null,
+      mood: null,
+      query: "",
+      view: "all",
+      saved: new Set(initialSavedStories)
+    };
+
+    const storyGrid = document.getElementById("storyGrid");
+    const featuredTitle = document.getElementById("featuredTitle");
+    const resultsNote = document.getElementById("resultsNote");
+    const searchInput = document.getElementById("storySearch");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalInner = document.getElementById("modalInner");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"}[char]));
+    }
+
+    function getVisibleStories() {
+      let list = stories.filter(story => {
+        if (state.view === "saved" && !state.saved.has(story.id)) return false;
+        if (state.time && story.runtime > state.time) return false;
+        if (state.mood && !story.moods.includes(state.mood)) return false;
+        if (state.query) {
+          const haystack = [story.title, story.subtitle, story.genre, story.description, story.tag, ...story.moods].join(" ").toLowerCase();
+          if (!haystack.includes(state.query.toLowerCase())) return false;
+        }
+        return true;
+      });
+      return list;
+    }
+
+    function storyCard(story) {
+      const saved = state.saved.has(story.id);
+      return `
+        <article class="story-card">
+          <div class="story-art">
+            <img src="${story.image}" alt="Artwork for ${escapeHtml(story.title)}" loading="lazy" />
+            <span class="story-badge">${escapeHtml(story.tag)}</span>
+            <button class="save-button ${saved ? "saved" : ""}" data-save="${story.id}" type="button" aria-label="${saved ? "Remove from" : "Add to"} your list" aria-pressed="${saved}">
+              <svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11.2-8.8 11.2S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
+            </button>
+            <span class="story-runtime">${story.runtime} min experience</span>
+          </div>
+          <div class="story-info">
+            <div class="story-genre">${escapeHtml(story.genre)}</div>
+            <h3 class="story-title">${escapeHtml(story.title)}</h3>
+            <p class="story-description">${escapeHtml(story.description)}</p>
+            <div class="story-actions">
+              <button class="story-action" data-open-story="${story.id}" type="button"><svg viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></svg>Explore story</button>
+              <button class="story-action" data-save-text="${story.id}" type="button">${saved ? "Saved ✓" : "+ My List"}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderStories() {
+      const visible = getVisibleStories();
+      featuredTitle.textContent = state.view === "saved" ? "Your Story List" : (state.query || state.mood || state.time ? "Stories for this moment" : "Featured Worlds");
+      if (state.view === "saved") {
+        resultsNote.textContent = visible.length ? `${visible.length} saved ${visible.length === 1 ? "story" : "stories"} in your personal list.` : "Your saved stories will live here.";
+      } else if (state.time || state.mood || state.query) {
+        const filters = [];
+        if (state.time) filters.push(`${state.time} minutes or less`);
+        if (state.mood) filters.push(state.mood.toLowerCase());
+        if (state.query) filters.push(`“${state.query}”`);
+        resultsNote.textContent = visible.length ? `Showing ${visible.length} ${visible.length === 1 ? "story" : "stories"} for ${filters.join(" · ")}.` : "No stories match this combination yet. Try another time or feeling.";
+      } else {
+        resultsNote.textContent = "A first look into the BlackRabbit story universe.";
+      }
+
+      if (visible.length) {
+        storyGrid.innerHTML = visible.map(storyCard).join("");
+      } else if (state.view === "saved") {
+        storyGrid.innerHTML = `<div class="empty-state"><strong>Your list is waiting for a story.</strong>Save a title with the heart icon and it will appear here on this device.<br /><button type="button" data-reset-view>Discover stories</button></div>`;
+      } else {
+        storyGrid.innerHTML = `<div class="empty-state"><strong>No story found. Yet.</strong>Try broadening your search or choosing a different mood or time.<br /><button type="button" data-reset-view>Clear filters</button></div>`;
+      }
+    }
+
+    function syncControls() {
+      document.querySelectorAll("[data-time]").forEach(button => {
+        const value = Number(button.dataset.time) || null;
+        button.classList.toggle("active", value === state.time);
+        button.setAttribute("aria-pressed", String(value === state.time));
+      });
+      document.querySelectorAll("[data-mood]").forEach(button => {
+        button.classList.toggle("active", button.dataset.mood === state.mood);
+        button.setAttribute("aria-pressed", String(button.dataset.mood === state.mood));
+      });
+    }
+
+    function setTime(value) {
+      state.time = value;
+      state.view = "all";
+      syncControls();
+      renderStories();
+      document.getElementById("featured").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setMood(value) {
+      state.mood = state.mood === value ? null : value;
+      state.view = "all";
+      syncControls();
+      renderStories();
+      document.getElementById("featured").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function clearFilters() {
+      state.time = null;
+      state.mood = null;
+      state.query = "";
+      state.view = "all";
+      searchInput.value = "";
+      syncControls();
+      renderStories();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function toggleSaved(id) {
+      const story = stories.find(item => item.id === id);
+      if (!story) return;
+      if (state.saved.has(id)) {
+        state.saved.delete(id);
+        showToast(`${story.title} removed from your list`);
+      } else {
+        state.saved.add(id);
+        showToast(`${story.title} added to your list`);
+      }
+      try {
+        localStorage.setItem("blackrabbit-watchlist", JSON.stringify([...state.saved]));
+      } catch (error) {
+        // Keep the current-session watchlist working even when browser storage is blocked.
+      }
+      renderStories();
+    }
+
+    function openModal(content) {
+      modalInner.innerHTML = content;
+      modalBackdrop.classList.add("open");
+      document.body.classList.add("modal-open");
+      document.getElementById("modalClose").focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function openStory(id) {
+      const story = stories.find(item => item.id === id);
+      if (!story) return;
+      openModal(`
+        <div class="modal-story-image"><img src="${story.image}" alt="${escapeHtml(story.title)} artwork" /></div>
+        <div class="modal-body">
+          <div class="eyebrow">${escapeHtml(story.tag)}</div>
+          <h3 id="modalTitle">${escapeHtml(story.title)}</h3>
+          <div class="modal-meta"><span>${escapeHtml(story.genre)}</span><span>${story.runtime} min experience</span><span>BlackRabbit Original concept</span></div>
+          <p>${escapeHtml(story.description)}</p>
+          <p><strong style="color:#eee;font-weight:600">${escapeHtml(story.subtitle)}</strong><br />${escapeHtml(story.episodes)}. This is an early product experience preview.</p>
+          <button class="outline-cta" type="button" data-modal-save="${story.id}">${state.saved.has(story.id) ? "Remove from My List" : "Add to My List"} <span aria-hidden="true">＋</span></button>
+        </div>`);
+    }
+
+    function openProfile() {
+      openModal(`
+        <div class="profile-modal-content">
+          <div class="profile-emblem">B</div>
+          <div class="eyebrow" style="justify-content:center">Your BlackRabbit journey</div>
+          <h3 id="modalTitle">Your story begins here.</h3>
+          <p>This is a preview of the Profile experience. A personal space for your saved stories, watch history, and the emotions you return to.</p>
+          <button class="outline-cta" type="button" id="profileExplore">Explore stories <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+        </div>`);
+    }
+
+    function setActiveNav(name) {
+      document.querySelectorAll(".nav-link").forEach(button => button.classList.toggle("active", button.dataset.nav === name));
+    }
+
+    function navigate(action) {
+      if (action === "profile") { setActiveNav("profile"); openProfile(); return; }
+      if (action === "list") {
+        state.view = "saved";
+        state.time = null; state.mood = null; state.query = ""; searchInput.value = "";
+        syncControls(); renderStories(); setActiveNav("list");
+        document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (action === "home") {
+        clearFilters(); setActiveNav("home");
+        document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (action === "feel") {
+        state.view = "all"; setActiveNav("feel");
+        document.getElementById("feel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (action === "time") {
+        state.view = "all"; setActiveNav("time");
+        document.getElementById("time").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", event => {
+      event.preventDefault();
+      state.query = searchInput.value.trim();
+      state.view = "all";
+      renderStories();
+      document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll("[data-time]").forEach(button => {
+      button.addEventListener("click", () => setTime(Number(button.dataset.time) || null));
+    });
+    document.querySelectorAll("[data-mood]").forEach(button => {
+      button.addEventListener("click", () => setMood(button.dataset.mood));
+    });
+    document.querySelectorAll("[data-nav]").forEach(button => {
+      button.addEventListener("click", () => navigate(button.dataset.nav));
+    });
+    document.querySelectorAll("[data-action]").forEach(button => {
+      button.addEventListener("click", () => navigate(button.dataset.action));
+    });
+
+    storyGrid.addEventListener("click", event => {
+      const saveButton = event.target.closest("[data-save], [data-save-text]");
+      const storyButton = event.target.closest("[data-open-story]");
+      const resetButton = event.target.closest("[data-reset-view]");
+      if (saveButton) toggleSaved(saveButton.dataset.save || saveButton.dataset.saveText);
+      if (storyButton) openStory(storyButton.dataset.openStory);
+      if (resetButton) { clearFilters(); document.getElementById("featured").scrollIntoView({ behavior: "smooth" }); }
+    });
+
+    document.getElementById("modalInner").addEventListener("click", event => {
+      const save = event.target.closest("[data-modal-save]");
+      const explore = event.target.closest("#profileExplore");
+      if (save) { toggleSaved(save.dataset.modalSave); closeModal(); }
+      if (explore) { closeModal(); navigate("home"); }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    document.querySelectorAll("[data-open-profile]").forEach(button => button.addEventListener("click", openProfile));
+    document.getElementById("focusSearch").addEventListener("click", () => {
+      document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => searchInput.focus(), 500);
+    });
+    document.getElementById("clearFilters").addEventListener("click", () => { clearFilters(); document.getElementById("featured").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("exploreButton").addEventListener("click", () => navigate("home"));
+
+    // Initial state
+    syncControls();
+    renderStories();
+  </script>
+</body>
+</html>
