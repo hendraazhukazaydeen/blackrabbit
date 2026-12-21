@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackRabbit - Short Stories. Big Emotions.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --dark: #0a0a0a;
+            --dark-gray: #141414;
+            --mid-gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --text-muted: #666666;
+            --accent: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--black);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+            transition: background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 1px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-search-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-search-icon:hover {
+            opacity: 1;
+        }
+
+        .nav-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: 2px solid var(--text-muted);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 70% 40%, rgba(30,30,30,0.5) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(20,20,20,0.8) 0%, transparent 50%),
+                var(--black);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, var(--black) 100%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 60px;
+            max-width: 700px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            animation: fadeInUp 1.2s ease-out 0.2s both;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 7vw, 80px);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            animation: fadeInUp 1.2s ease-out 0.4s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            opacity: 0.6;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 460px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: fadeInUp 1.2s ease-out 0.8s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: var(--text-primary);
+            color: var(--black);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255,255,255,0.15);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55%;
+            max-width: 700px;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .phone-mockup {
+            position: relative;
+            width: 280px;
+            margin-left: auto;
+            margin-right: 120px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            background: var(--dark-gray);
+            border-radius: 36px;
+            border: 2px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        .phone-screen {
+            padding: 48px 20px 20px;
+        }
+
+        .phone-notch {
+            width: 120px;
+            height: 28px;
+            background: var(--black);
+            border-radius: 0 0 16px 16px;
+            margin: 0 auto;
+            position: relative;
+            top: 0;
+        }
+
+        .phone-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 4px 16px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .phone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .phone-logo {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .phone-step {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .phone-title {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .phone-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .time-pill {
+            padding: 14px 8px;
+            background: var(--mid-gray);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .time-pill span {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .time-pill:hover,
+        .time-pill.selected {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .phone-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--text-primary);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .phone-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ========== TIME SECTION ========== */
+        .section-time {
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 60px;
+        }
+
+        .time-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+        }
+
+        .time-card {
+            background: var(--dark-gray);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .time-card:hover {
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        .time-card:hover::before {
+            opacity: 1;
+        }
+
+        .time-card-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .time-card-unit {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .time-card-stories {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        /* ========== MOOD SECTION ========== */
+        .section-mood {
+            padding: 120px 60px;
+            background: var(--dark);
+        }
+
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 700px;
+        }
+
+        .mood-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--mid-gray);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mood-pill .mood-emoji {
+            font-size: 18px;
+        }
+
+        .mood-pill:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* ========== FEATURED SECTION ========== */
+        .section-featured {
+            padding: 120px 60px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .story-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 2/3;
+            background: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .story-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .story-card-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--dark-gray) 100%);
+        }
+
+        .story-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .story-card-duration {
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .story-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .story-card-genre {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* ========== BOTTOM NAV ========== */
+        .bottom-nav-section {
+            padding: 80px 60px 120px;
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .bottom-nav-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            background: var(--dark-gray);
+            border-radius: 50px;
+            padding: 6px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bottom-nav-item.active {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .bottom-nav-item svg {
+            width: 20px;
+            height: 20px;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .bottom-nav-item.active svg {
+            opacity: 1;
+        }
+
+        .bottom-nav-item span {
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .bottom-nav-item.active span {
+            color: var(--text-primary);
+        }
+
+        /* ========== CTA SECTION ========== */
+        .section-cta {
+            padding: 160px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-input-group {
+            display: flex;
+            align-items: center;
+            max-width: 440px;
+            margin: 0 auto;
+            background: var(--dark-gray);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 6px;
+            transition: border-color 0.3s;
+        }
+
+        .cta-input-group:focus-within {
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 14px 24px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .cta-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .cta-submit {
+            padding: 14px 28px;
+            background: var(--text-primary);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .cta-submit:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 60px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer-logo span {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+                max-width: 100%;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .section-time,
+            .section-mood,
+            .section-featured,
+            .section-cta,
+            .bottom-nav-section {
+                padding: 80px 24px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 20px;
+                padding: 40px 24px;
+                text-align: center;
+            }
+
+            .time-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bottom-nav-demo {
+                flex-wrap: wrap;
+                border-radius: 20px;
+            }
+
+            .bottom-nav-item {
+                padding: 10px 18px;
+            }
+
+            .cta-input-group {
+                flex-direction: column;
+                border-radius: 16px;
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .cta-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" stroke="white" stroke-width="1.5"/>
+                <ellipse cx="12" cy="10" rx="2.5" ry="5" fill="white" rx="2" ry="4.5" transform="rotate(-10 12 10)"/>
+                <ellipse cx="20" cy="10" rx="2.5" ry="5" fill="white" rx="2" ry="4.5" transform="rotate(10 20 10)"/>
+                <circle cx="13" cy="20" r="1.5" fill="white" opacity="0.5"/>
+                <circle cx="19" cy="20" r="1.5" fill="white" opacity="0.5"/>
+                <ellipse cx="16" cy="22" rx="2" ry="1" fill="white" opacity="0.3"/>
+            </svg>
+            <span>BlackRabbit</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#feel">Feel</a>
+            <a href="#time">Time</a>
+            <a href="#list">List</a>
+            <a href="#profile">Profile</a>
+        </div>
+
+        <div class="nav-right">
+            <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <div class="nav-avatar"></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Now Streaming
+            </div>
+            <h1>Short Stories.<br><em>Big Emotions.</em></h1>
+            <p class="hero-desc">Discover powerful micro-series in just a few minutes. Immersive stories crafted for every mood, every moment, anywhere you are.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Get Started
+                </a>
+                <a href="#time" class="btn-secondary">Explore Stories</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="phone-mockup">
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="phone-header">
+                            <div class="phone-logo">RABBIT</div>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        </div>
+                        <div class="phone-step">Step 1 of 3</div>
+                        <div class="phone-title">How Much Time Do You Have?</div>
+                        <div class="phone-subtitle">Choose your time. We'll find the best stories for you.</div>
+                        <div class="time-grid">
+                            <div class="time-pill">2 <span>Min</span></div>
+                            <div class="time-pill selected">5 <span>Min</span></div>
+                            <div class="time-pill">10 <span>Min</span></div>
+                            <div class="time-pill">20 <span>Min</span></div>
+                            <div class="time-pill">30 <span>Min</span></div>
+                        </div>
+                        <button class="phone-btn">
+                            Next
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIME SECTION -->
+    <section class="section-time" id="time">
+        <div class="reveal">
+            <div class="section-label">How much time do you have?</div>
+            <h2 class="section-title">Pick Your Window.<br>We'll Fill It.</h2>
+            <p class="section-desc">Whether you have two minutes or thirty, there's a story perfectly sized for your moment.</p>
+        </div>
+        <div class="time-cards reveal">
+            <div class="time-card">
+                <div class="time-card-number">2</div>
+                <div class="time-card-unit">Minutes</div>
+                <div class="time-card-stories">48 stories</div>
+            </div>
+            <div class="time-card">
+                <div class="time-card-number">5</div>
+                <div class="time-card-unit">Minutes</div>
+                <div class="time-card-stories">124 stories</div>
+            </div>
+            <div class="time-card">
+                <div class="time-card-number">10</div>
+                <div class="time-card-unit">Minutes</div>
+                <div class="time-card-stories">86 stories</div>
+            </div>
+            <div class="time-card">
+                <div class="time-card-number">30</div>
+                <div class="time-card-unit">Minutes</div>
+                <div class="time-card-stories">62 stories</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOOD / FEEL SECTION -->
+    <section class="section-mood" id="feel">
+        <div class="reveal">
+            <div class="section-label">How do you feel?</div>
+            <h2 class="section-title">Pick a Mood.<br>Find Your Story.</h2>
+            <p class="section-desc">Let us find the perfect story for you. Every emotion has a narrative waiting.</p>
+        </div>
+        <div class="mood-grid reveal">
+            <div class="mood-pill"><span class="mood-emoji">😂</span> Laugh</div>
+            <div class="mood-pill"><span class="mood-emoji">😢</span> Alonely</div>
+            <div class="mood-pill"><span class="mood-emoji">🚀</span> Escape</div>
+            <div class="mood-pill"><span class="mood-emoji">🧐</span> Curious</div>
+            <div class="mood-pill"><span class="mood-emoji">😨</span> Fear</div>
+            <div class="mood-pill"><span class="mood-emoji">✨</span> Inspired</div>
+            <div class="mood-pill"><span class="mood-emoji">🎉</span> Fun</div>
+            <div class="mood-pill"><span class="mood-emoji">❤️</span> Emotional</div>
+            <div class="mood-pill"><span class="mood-emoji">🌙</span> Calm</div>
+            <div class="mood-pill"><span class="mood-emoji">🔥</span> Thrilled</div>
+        </div>
+    </section>
+
+    <!-- FEATURED / LIST SECTION -->
+    <section class="section-featured" id="list">
+        <div class="reveal">
+            <div class="section-label">Recommended for you</div>
+            <h2 class="section-title">Stories Worth<br>Your Time.</h2>
+            <p class="section-desc">Handpicked micro-series that captivate from the first second.</p>
+        </div>
+        <div class="featured-grid reveal">
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #1a1a2e, #16213e);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">5 min</div>
+                    <div class="story-card-title">The Last Message</div>
+                    <div class="story-card-genre">Drama</div>
+                </div>
+            </div>
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #2d1b36, #1a1a2e);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">3 min</div>
+                    <div class="story-card-title">City of Whispers</div>
+                    <div class="story-card-genre">Mystery</div>
+                </div>
+            </div>
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #1b2d36, #0f1923);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">10 min</div>
+                    <div class="story-card-title">The Broken Smile</div>
+                    <div class="story-card-genre">Thriller</div>
+                </div>
+            </div>
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #2b1f0e, #1a1510);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">5 min</div>
+                    <div class="story-card-title">Lost in Jakarta</div>
+                    <div class="story-card-genre">Romance</div>
+                </div>
+            </div>
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #0e2b1f, #101a15);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">2 min</div>
+                    <div class="story-card-title">Midnight Train</div>
+                    <div class="story-card-genre">Sci-Fi</div>
+                </div>
+            </div>
+            <div class="story-card">
+                <div class="story-card-bg" style="background: linear-gradient(135deg, #2b0e1f, #1a1015);"></div>
+                <div class="story-card-overlay">
+                    <div class="story-card-duration">8 min</div>
+                    <div class="story-card-title">Red Envelope</div>
+                    <div class="story-card-genre">Horror</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAV DEMO -->
+    <section class="bottom-nav-section" id="profile">
+        <div class="reveal">
+            <div class="section-label" style="margin-bottom: 40px;">Navigate Your World</div>
+            <div class="bottom-nav-demo">
+                <div class="bottom-nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Home</span>
+                </div>
+                <div class="bottom-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    <span>Feel</span>
+                </div>
+                <div class="bottom-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Time</span>
+                </div>
+                <div class="bottom-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>List</span>
+                </div>
+                <div class="bottom-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Profile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-cta">
+        <div class="reveal">
+            <h2 class="cta-title">Ready to Feel<br>Something?</h2>
+            <p class="cta-desc">Join the waitlist and be the first to experience stories made for the way you live.</p>
+            <div class="cta-input-group">
+                <input type="email" class="cta-input" placeholder="Enter your email">
+                <button class="cta-submit">Join Waitlist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" stroke="white" stroke-width="1.5"/>
+                <ellipse cx="12" cy="10" rx="2" ry="4.5" fill="white" transform="rotate(-10 12 10)"/>
+                <ellipse cx="20" cy="10" rx="2" ry="4.5" fill="white" transform="rotate(10 20 10)"/>
+            </svg>
+            <span>BlackRabbit</span>
+        </div>
+        <div class="footer-text">&copy; 2027 BlackRabbit. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particle.style.width = (Math.random() * 2 + 1) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Time pill selection
+        document.querySelectorAll('.time-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                document.querySelectorAll('.time-pill').forEach(p => p.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Bottom nav interaction
+        document.querySelectorAll('.bottom-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.bottom-nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mood pill hover effect
+        document.querySelectorAll('.mood-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                this.style.background = 'rgba(255,255,255,0.12)';
+                this.style.borderColor = 'rgba(255,255,255,0.3)';
+                setTimeout(() => {
+                    this.style.background = '';
+                    this.style.borderColor = '';
+                }, 1500);
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
